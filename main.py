@@ -26,6 +26,16 @@ def char_count():
     return len(compose_line())
 
 
+def has_formula_and_example():
+    """Confirm the entry holds both a reusable formula and a filled example."""
+    return "[Your win]" in LINE and "Example:" in LINE
+
+
+def placeholders():
+    """Return the bracketed slots a sales team can refill."""
+    return [p.strip("[]") for p in ("[Your win]", "[their role]", "[company]")]
+
+
 def main():
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
